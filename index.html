@@ -274,6 +274,7 @@ button,input,select,textarea{font-family:var(--pd-text)}
 .xl-card.on{background:#6CC24A1f;border-color:#6CC24A80}.xl-card.on .xl-h{color:#A9E08F}.xl-card.on .xl-h i{background:var(--pd-green)}
 .xl-card.off{background:#DF466126;border-color:#DF466180}.xl-card.off .xl-h{color:#FFB8C4}.xl-card.off .xl-h i{background:var(--pd-coral)}
 .xl-card .xl-m{color:#C3D3EC}
+.xl-card .xl-warn{margin-top:8px;padding:7px 9px;border-radius:8px;background:#F3E50026;border:1px solid #F3E50066;color:#FFF3A3;font-size:10px;line-height:1.45}
 
 /* ---------- Barra superior ---------- */
 .topbar{height:72px;border-bottom:1px solid var(--pd-n2)}
@@ -760,7 +761,7 @@ pt:{
  'cfg.tenant':'tenantId (ID do diretório)','cfg.client':'clientId (ID do aplicativo)','cfg.url':'excelUrl (endereço da planilha)',
  'err.msal':'A biblioteca de login da Microsoft não carregou.','err.notAssigned':'Sua conta não está autorizada a usar este painel. Peça liberação ao administrador.','err.redirect':'O endereço deste painel não está cadastrado no aplicativo do Entra ID (URI de redirecionamento). Endereço atual: {uri}','err.consent':'As permissões do aplicativo ainda não foram aprovadas pelo administrador (consentimento do administrador).','err.ids':'O ID do aplicativo ou do diretório está incorreto na configuração.','err.login':'Falha no login Microsoft: ',
  'g.401':'Sessão expirada. Entre novamente.','g.403':'Sua conta não tem permissão para ler a planilha no SharePoint. Peça acesso à pasta onde ela está.','g.404':'Planilha não encontrada. Confira o endereço configurado (excelUrl) ou se o arquivo foi movido/renomeado.','g.busy':'O Microsoft 365 está ocupado no momento. Nova tentativa em instantes.','g.other':'Erro do Microsoft Graph ({st}).','err.download':'Falha ao baixar a planilha ({st}).','err.sheets':'A planilha não tem as abas S_SEGURANCA, Q_QUALIDADE, D_ENTREGA e C_CUSTO_OEE.','st.locating':'Localizando a planilha…',
- 'card.ok':'CONECTADO AO SHAREPOINT','card.lastChange':'Última alteração','card.by':'por','card.checked':'Verificado às','card.auto':'Atualização automática a cada {s} s','card.open':'Abrir planilha no Excel ↗','card.err':'SEM CONEXÃO COM A PLANILHA','card.shown':'Dados exibidos: leitura de','card.connecting':'CONECTANDO…','card.waiting':'Aguardando login',
+ 'card.unknown':'Indicador fora da aba CONFIG (ignorado)','card.ok':'CONECTADO AO SHAREPOINT','card.lastChange':'Última alteração','card.by':'por','card.checked':'Verificado às','card.auto':'Atualização automática a cada {s} s','card.open':'Abrir planilha no Excel ↗','card.err':'SEM CONEXÃO COM A PLANILHA','card.shown':'Dados exibidos: leitura de','card.connecting':'CONECTANDO…','card.waiting':'Aguardando login',
  'status.synced':'Planilha sincronizada','status.noconn':'Sem conexão com a planilha','status.connecting':'Conectando…',
  'banner.title':'Sem conexão com a planilha do SharePoint','banner.text':'Os números abaixo são da última leitura','toast.updated':'Planilha atualizada',
  'user.title':'Sua conta','user.eyebrow':'CONTA MICROSOFT','user.out':'Sair','close':'Fechar',
@@ -795,7 +796,7 @@ en:{
  'cfg.tenant':'tenantId (directory ID)','cfg.client':'clientId (application ID)','cfg.url':'excelUrl (workbook address)',
  'err.msal':'The Microsoft sign-in library did not load.','err.notAssigned':'Your account is not authorized to use this dashboard. Ask the administrator for access.','err.redirect':'This dashboard\'s address is not registered in the Entra ID application (redirect URI). Current address: {uri}','err.consent':'The application\'s permissions have not yet been approved by the administrator (admin consent).','err.ids':'The application or directory ID in the configuration is incorrect.','err.login':'Microsoft sign-in failed: ',
  'g.401':'Session expired. Please sign in again.','g.403':'Your account does not have permission to read the workbook in SharePoint. Ask for access to its folder.','g.404':'Workbook not found. Check the configured address (excelUrl) or whether the file was moved or renamed.','g.busy':'Microsoft 365 is busy right now. Retrying shortly.','g.other':'Microsoft Graph error ({st}).','err.download':'Could not download the workbook ({st}).','err.sheets':'The workbook does not have the S_SEGURANCA, Q_QUALIDADE, D_ENTREGA and C_CUSTO_OEE tabs.','st.locating':'Locating the workbook…',
- 'card.ok':'CONNECTED TO SHAREPOINT','card.lastChange':'Last change','card.by':'by','card.checked':'Checked at','card.auto':'Auto-refresh every {s} s','card.open':'Open workbook in Excel ↗','card.err':'NO CONNECTION TO THE WORKBOOK','card.shown':'Data shown: read at','card.connecting':'CONNECTING…','card.waiting':'Waiting for sign-in',
+ 'card.unknown':'Indicator not in the CONFIG tab (ignored)','card.ok':'CONNECTED TO SHAREPOINT','card.lastChange':'Last change','card.by':'by','card.checked':'Checked at','card.auto':'Auto-refresh every {s} s','card.open':'Open workbook in Excel ↗','card.err':'NO CONNECTION TO THE WORKBOOK','card.shown':'Data shown: read at','card.connecting':'CONNECTING…','card.waiting':'Waiting for sign-in',
  'status.synced':'Workbook in sync','status.noconn':'No connection to the workbook','status.connecting':'Connecting…',
  'banner.title':'No connection to the SharePoint workbook','banner.text':'The figures below are from the last reading','toast.updated':'Workbook updated',
  'user.title':'Your account','user.eyebrow':'MICROSOFT ACCOUNT','user.out':'Sign out','close':'Close',
@@ -830,7 +831,7 @@ es:{
  'cfg.tenant':'tenantId (ID del directorio)','cfg.client':'clientId (ID de la aplicación)','cfg.url':'excelUrl (dirección de la planilla)',
  'err.msal':'La biblioteca de inicio de sesión de Microsoft no se cargó.','err.notAssigned':'Su cuenta no está autorizada a usar este panel. Solicite acceso al administrador.','err.redirect':'La dirección de este panel no está registrada en la aplicación de Entra ID (URI de redirección). Dirección actual: {uri}','err.consent':'Los permisos de la aplicación aún no fueron aprobados por el administrador (consentimiento del administrador).','err.ids':'El ID de la aplicación o del directorio es incorrecto en la configuración.','err.login':'Error al iniciar sesión con Microsoft: ',
  'g.401':'Sesión expirada. Inicie sesión de nuevo.','g.403':'Su cuenta no tiene permiso para leer la planilla en SharePoint. Solicite acceso a su carpeta.','g.404':'Planilla no encontrada. Verifique la dirección configurada (excelUrl) o si el archivo fue movido o renombrado.','g.busy':'Microsoft 365 está ocupado en este momento. Nuevo intento en breve.','g.other':'Error de Microsoft Graph ({st}).','err.download':'No fue posible descargar la planilla ({st}).','err.sheets':'La planilla no tiene las pestañas S_SEGURANCA, Q_QUALIDADE, D_ENTREGA y C_CUSTO_OEE.','st.locating':'Localizando la planilla…',
- 'card.ok':'CONECTADO A SHAREPOINT','card.lastChange':'Última modificación','card.by':'por','card.checked':'Verificado a las','card.auto':'Actualización automática cada {s} s','card.open':'Abrir planilla en Excel ↗','card.err':'SIN CONEXIÓN CON LA PLANILLA','card.shown':'Datos mostrados: lectura de las','card.connecting':'CONECTANDO…','card.waiting':'Esperando inicio de sesión',
+ 'card.unknown':'Indicador fuera de la pestaña CONFIG (ignorado)','card.ok':'CONECTADO A SHAREPOINT','card.lastChange':'Última modificación','card.by':'por','card.checked':'Verificado a las','card.auto':'Actualización automática cada {s} s','card.open':'Abrir planilla en Excel ↗','card.err':'SIN CONEXIÓN CON LA PLANILLA','card.shown':'Datos mostrados: lectura de las','card.connecting':'CONECTANDO…','card.waiting':'Esperando inicio de sesión',
  'status.synced':'Planilla sincronizada','status.noconn':'Sin conexión con la planilla','status.connecting':'Conectando…',
  'banner.title':'Sin conexión con la planilla de SharePoint','banner.text':'Las cifras de abajo son de la última lectura','toast.updated':'Planilla actualizada',
  'user.title':'Su cuenta','user.eyebrow':'CUENTA MICROSOFT','user.out':'Cerrar sesión','close':'Cerrar',
@@ -865,7 +866,7 @@ fr:{
  'cfg.tenant':'tenantId (ID de l\'annuaire)','cfg.client':'clientId (ID de l\'application)','cfg.url':'excelUrl (adresse du classeur)',
  'err.msal':'La bibliothèque de connexion Microsoft ne s\'est pas chargée.','err.notAssigned':'Votre compte n\'est pas autorisé à utiliser ce tableau de bord. Demandez l\'accès à l\'administrateur.','err.redirect':'L\'adresse de ce tableau de bord n\'est pas enregistrée dans l\'application Entra ID (URI de redirection). Adresse actuelle : {uri}','err.consent':'Les autorisations de l\'application n\'ont pas encore été approuvées par l\'administrateur (consentement administrateur).','err.ids':'L\'ID de l\'application ou de l\'annuaire est incorrect dans la configuration.','err.login':'Échec de la connexion Microsoft : ',
  'g.401':'Session expirée. Reconnectez-vous.','g.403':'Votre compte n\'a pas l\'autorisation de lire le classeur dans SharePoint. Demandez l\'accès à son dossier.','g.404':'Classeur introuvable. Vérifiez l\'adresse configurée (excelUrl) ou si le fichier a été déplacé ou renommé.','g.busy':'Microsoft 365 est occupé pour le moment. Nouvelle tentative dans un instant.','g.other':'Erreur Microsoft Graph ({st}).','err.download':'Impossible de télécharger le classeur ({st}).','err.sheets':'Le classeur ne contient pas les onglets S_SEGURANCA, Q_QUALIDADE, D_ENTREGA et C_CUSTO_OEE.','st.locating':'Recherche du classeur…',
- 'card.ok':'CONNECTÉ À SHAREPOINT','card.lastChange':'Dernière modification','card.by':'par','card.checked':'Vérifié à','card.auto':'Actualisation automatique toutes les {s} s','card.open':'Ouvrir le classeur dans Excel ↗','card.err':'PAS DE CONNEXION AU CLASSEUR','card.shown':'Données affichées : relevé de','card.connecting':'CONNEXION…','card.waiting':'En attente de connexion',
+ 'card.unknown':'Indicateur absent de l\'onglet CONFIG (ignoré)','card.ok':'CONNECTÉ À SHAREPOINT','card.lastChange':'Dernière modification','card.by':'par','card.checked':'Vérifié à','card.auto':'Actualisation automatique toutes les {s} s','card.open':'Ouvrir le classeur dans Excel ↗','card.err':'PAS DE CONNEXION AU CLASSEUR','card.shown':'Données affichées : relevé de','card.connecting':'CONNEXION…','card.waiting':'En attente de connexion',
  'status.synced':'Classeur synchronisé','status.noconn':'Pas de connexion au classeur','status.connecting':'Connexion…',
  'banner.title':'Pas de connexion au classeur SharePoint','banner.text':'Les chiffres ci-dessous proviennent du dernier relevé','toast.updated':'Classeur mis à jour',
  'user.title':'Votre compte','user.eyebrow':'COMPTE MICROSOFT','user.out':'Se déconnecter','close':'Fermer',
@@ -878,6 +879,8 @@ fr:{
 const IND_I18N={
  'Acidentes com afastamento':{en:'Lost-time accidents',es:'Accidentes con baja',fr:'Accidents avec arrêt'},
  'Quase-acidentes / relatos':{en:'Near misses / reports',es:'Casi accidentes / reportes',fr:'Presque-accidents / signalements'},
+ 'Oportunidade Melhoria':{en:'Improvement opportunities',es:'Oportunidades de mejora',fr:'Opportunités d\'amélioration'},
+ 'Oportunidade de Melhoria':{en:'Improvement opportunities',es:'Oportunidades de mejora',fr:'Opportunités d\'amélioration'},
  'Perda / Refugo':{en:'Loss / Scrap',es:'Pérdida / Desecho',fr:'Perte / Rebut'},
  'Reclamações':{en:'Complaints',es:'Reclamaciones',fr:'Réclamations'},
  'Atendimento à programação':{en:'Schedule adherence',es:'Cumplimiento del programa',fr:'Respect du planning'},
@@ -892,7 +895,7 @@ try{const q=new URLSearchParams(location.search).get('lang'),sv=localStorage.get
 function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])??I18N.pt[key]??key;if(vars)for(const [k,v] of Object.entries(vars))s=s.split('{'+k+'}').join(v);return s;}
 function LOC(){return (LANGS.find(l=>l.id===LANG)||LANGS[0]).loc}
 function tP(k){return t('p.'+k)}
-function tInd(n){return LANG==='pt'?n:(IND_I18N[n]?.[LANG]||n)}
+function tInd(n){if(LANG==='pt')return n;const k=Object.keys(IND_I18N).find(x=>normalizeIndicator(x)===normalizeIndicator(n));return (k&&IND_I18N[k][LANG])||n}
 function tSt(s){return s?t('st.'+s):t('st.none')}
 function tAs(s){return I18N[LANG]['as.'+s]||s||''}
 function tPr(s){return I18N[LANG]['pr.'+s]||s||''}
@@ -1126,7 +1129,7 @@ async function readSqdcSheets(file){
  if(sharedText){const doc=xmlDoc(sharedText);for(const si of doc.getElementsByTagName('*'))if(si.localName==='si')shared.push([...si.getElementsByTagName('*')].filter(n=>n.localName==='t').map(n=>n.textContent).join(''));}
  const output={};
  for(const sheet of book.getElementsByTagName('*')){
-  if(sheet.localName!=='sheet')continue;const name=sheet.getAttribute('name');if(!['S_SEGURANCA','Q_QUALIDADE','D_ENTREGA','C_CUSTO_OEE','ACOES'].includes(name))continue;
+  if(sheet.localName!=='sheet')continue;const name=sheet.getAttribute('name');if(!['S_SEGURANCA','Q_QUALIDADE','D_ENTREGA','C_CUSTO_OEE','ACOES','CONFIG'].includes(name))continue;
   const rid=sheet.getAttribute('r:id')||sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');const path=paths.get(rid);
   if(!path)continue;const source=await zip.read(path);if(!source)continue;
   const doc=xmlDoc(source),rows=[];
@@ -1149,11 +1152,12 @@ async function readSqdcSheets(file){
 }
 function normalizeIndicator(str){return String(str||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'').toLowerCase();}
 function importExcelRows(sheets){
- const incoming={S:[],Q:[],D:[],C:[]},warnings=[];
+ const incoming={S:[],Q:[],D:[],C:[]},warnings=[],unknown=new Set();
  for(const [pillar,sheet] of Object.entries({S:'S_SEGURANCA',Q:'Q_QUALIDADE',D:'D_ENTREGA',C:'C_CUSTO_OEE'})){
   if(!sheets[sheet]){warnings.push(`Aba ${sheet} não encontrada`);continue;}
   for(const row of sheets[sheet]){
    const date=excelDate(row.A),rawIndicator=row.B,ind=state.pillars[pillar].indicators.find(x=>normalizeIndicator(x)===normalizeIndicator(rawIndicator));
+   if(date&&!ind&&rawIndicator&&!(row.C===''||row.C===undefined||row.C===null))unknown.add(pillar+': '+String(rawIndicator).trim());
    if(!date||!ind||row.C===''||row.C===undefined||row.C===null)continue;
    const value=Number(row.C);if(!Number.isFinite(value))continue;
    const cfg=config(pillar,ind),target=(typeof row.D==='number'&&Number.isFinite(row.D))?row.D:cfg.target;
@@ -1168,7 +1172,7 @@ function importExcelRows(sheets){
   const pillar=String(row.B).trim().toUpperCase();if(!incoming[pillar])continue;
   actions.push({id:Number(row.A),pillar,opened:excelDate(row.C),problem:String(row.D||''),cause:String(row.E||''),action:String(row.F||''),owner:String(row.G||''),due:excelDate(row.H),status:String(row.I||'Planejado'),priority:String(row.K||'Média'),next:String(row.L||''),evidence:''});
  }
- return {incoming,actions,warnings};
+ return {incoming,actions,warnings,unknown:[...unknown]};
 }
 async function importExcel(file){
  try{
@@ -1214,6 +1218,7 @@ const SCOPES=['Files.Read.All','Sites.Read.All'];
 const msalLib=window.__SQDC_MSAL_TEST__||window.msal;
 const isSet=v=>typeof v==='string'&&v.trim()!==''&&!/COLE_AQUI/i.test(v);
 const POLL_MS=Math.max(15,Number(CFG.intervalSeconds)||30)*1000;
+let unknownInds=[];
 let pca=null,account=null,fileRef=null,meta=null,lastCTag=null,lastOk=null,pollTimer=null,busy=false,conn='init',connMsg='',loadedOnce=false,toastTimer=null;
 
 function dt(d){return d.toLocaleDateString(LOC(),{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}
@@ -1319,13 +1324,38 @@ async function download(){
 }
 
 // ---------- Leitura da planilha -> painel ----------
+// A aba CONFIG da planilha define os indicadores de cada pilar (nome, meta, unidade e regra de cor).
+// Assim, renomear, incluir ou trocar um indicador na planilha não exige mudar o painel.
+function parseConfigSheet(rows){
+ if(!Array.isArray(rows))return null;
+ const h=rows.findIndex(r=>normalizeIndicator(r.A)==='pilar'&&normalizeIndicator(r.B)==='indicador');if(h<0)return null;
+ const pillars=clone(initial.pillars),config=[],seen={S:[],Q:[],D:[],C:[]};
+ for(const r of rows.slice(h+1)){
+  const k=String(r.A??'').trim().toUpperCase(),name=String(r.B??'').trim();
+  if(!seen[k]||!name||seen[k].some(x=>normalizeIndicator(x)===normalizeIndicator(name)))continue;
+  const dir=String(r.E??'').replace(/\s/g,'').replace('≥','>=').replace('≤','<=');
+  const unit=String(r.D??'').trim();
+  seen[k].push(name);
+  config.push({pillar:k,indicator:name,target:Number.isFinite(Number(r.C))&&r.C!==''&&r.C!==null?Number(r.C):null,unit:unit==='%'?'%':(unit||'ocorrências'),direction:dir==='<='?'<=':'>='});
+ }
+ if(!config.length)return null;
+ for(const k of Object.keys(seen)){
+  if(seen[k].length)pillars[k].indicators=seen[k];
+  else for(const c of initial.config.filter(c=>c.pillar===k))config.push(clone(c)); // pilar sem linhas na CONFIG: mantém o padrão
+ }
+ return {pillars,config};
+}
 function applyWorkbook(sheets){
  if(!['S_SEGURANCA','Q_QUALIDADE','D_ENTREGA','C_CUSTO_OEE'].some(n=>sheets[n]))throw Error(t('err.sheets'));
- const {incoming,actions}=importExcelRows(sheets);
- const next={...state,config:clone(initial.config),records:incoming,actions,source:meta?.name||''};
+ const cfg=parseConfigSheet(sheets.CONFIG);
+ const prevPillars=JSON.stringify(state.pillars);
+ state={...state,pillars:cfg?cfg.pillars:clone(initial.pillars),config:cfg?cfg.config:clone(initial.config)};
+ const {incoming,actions,unknown}=importExcelRows(sheets);
+ unknownInds=unknown;if(unknown.length)console.warn('SQDC: indicadores fora da aba CONFIG foram ignorados:',unknown);
+ const next={...state,config:clone(state.config),records:incoming,actions,source:meta?.name||''};
  // A meta exibida nos cartões acompanha a meta mais recente lançada na planilha.
  for(const [k,rows] of Object.entries(incoming))for(const c of next.config.filter(c=>c.pillar===k)){const last=rows.filter(r=>r.indicator===c.indicator).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);if(last&&Number.isFinite(last.target))c.target=last.target;}
- const before=JSON.stringify([state.records,state.actions]),changed=before!==JSON.stringify([next.records,next.actions]);
+ const before=JSON.stringify([state.records,state.actions]),changed=before!==JSON.stringify([next.records,next.actions])||prevPillars!==JSON.stringify(next.pillars);
  state=next;
  if(!loadedOnce){const d=Object.values(state.records).flat().map(x=>x.date).filter(Boolean).sort();if(d.length)selectedMonth=d.at(-1).slice(0,7);}
  return changed;
@@ -1364,7 +1394,7 @@ function renderConn(){if(TV)tvStatus();
  const name=meta?.name||'Planilha SQDC',who=meta?.lastModifiedBy?.user?.displayName,when=meta?.lastModifiedDateTime?dt(new Date(meta.lastModifiedDateTime)):'';
  if(conn==='ok'){
   c.className='xl-card on';
-  c.innerHTML=`<div class="xl-h"><i></i>${t('card.ok')}</div><div class="xl-f">📄 ${wrapName(name)}</div><div class="xl-m">${when?t('card.lastChange')+': '+when+(who?'<br>'+t('card.by')+' '+esc(who):''):''}<br>${t('card.checked')} ${hms(lastOk)}<br>${t('card.auto',{s:POLL_MS/1000})}</div><div class="xl-a">${t('card.open')}</div>`;
+  c.innerHTML=`<div class="xl-h"><i></i>${t('card.ok')}</div><div class="xl-f">📄 ${wrapName(name)}</div><div class="xl-m">${when?t('card.lastChange')+': '+when+(who?'<br>'+t('card.by')+' '+esc(who):''):''}<br>${t('card.checked')} ${hms(lastOk)}<br>${t('card.auto',{s:POLL_MS/1000})}</div>${unknownInds.length?`<div class="xl-warn">⚠ ${t('card.unknown')}: ${unknownInds.map(esc).join(', ')}</div>`:''}<div class="xl-a">${t('card.open')}</div>`;
   if(s){s.textContent=t('status.synced')+' · '+hms(lastOk);s.className='ok';}
  }else if(conn==='error'){
   c.className='xl-card off';
